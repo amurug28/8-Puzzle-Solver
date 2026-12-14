@@ -26,6 +26,22 @@ public class Board {
         //                 Do not just write this.tiles = tiles: the caller could change it later.
         // TODO (Step B2): while you copy, add up hamming and manhattan.
         //                 Skip the blank (0): it is not a tile.
+        n = tiles.length;
+        this.tiles = new int [n][n];
+        hamming = 0;
+        for (int i = 0; i < tiles.length; i++){
+            for (int j = 0; j < tiles[i].length; j++){
+                this.tiles[i][j] = tiles[i][j];
+                int key = tiles[i][j];
+                int hammingrow = (key-1)%3;
+                int hammingcol = (key-1)/3;
+                if (hammingrow != j || hammingcol != i){
+                    hamming++;
+                    manhattan += Math.abs(hammingrow-j) + Math.abs(hammingcol-i);
+                }
+            }
+        }
+
     }
 
     /** n, then the n rows of tiles (0 for the blank). Example for a 3-by-3 board:
@@ -38,22 +54,30 @@ public class Board {
     public String toString() {
         // TODO (Step B1): build the string with a StringBuilder.
         //                 Tip: String.format("%2d ", tile) lines the numbers up.
-        return "";
+        StringBuilder output = new StringBuilder();
+        output.append(n);
+        for (int i = 0; i < n; i++){
+            output.append("\n");
+            for (int j = 0; j < n; j++){
+                output.append(String.format("%2d ", tiles[i][j]));
+            }
+        }
+        return output.toString();
     }
 
     /** The board size n. */
     public int dimension() {
-        return 0;   // TODO (Step B1)
+        return n;   // TODO (Step B1)
     }
 
     /** Number of tiles out of place (the blank does not count). */
     public int hamming() {
-        return -1;  // TODO (Step B2): return the value you calculated in the constructor
+        return hamming;  // TODO (Step B2): return the value you calculated in the constructor
     }
 
     /** Sum, over all tiles, of the rows + columns each tile is away from its goal spot. */
     public int manhattan() {
-        return -1;  // TODO (Step B2): return the value you calculated in the constructor
+        return manhattan;  // TODO (Step B2): return the value you calculated in the constructor
     }
 
     /** Is this the goal board? */
