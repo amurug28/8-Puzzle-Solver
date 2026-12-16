@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * One n-by-n slider-puzzle board. A Board is IMMUTABLE: once it is built,
  * its tiles never change. neighbors() and twin() build NEW boards.
@@ -118,17 +120,12 @@ public class Board {
         //   2. for each direction (up, down, left, right) that stays on the board:
         //        copy the tiles, swap the blank with that tile, and add new Board(copy) to a list
         //   3. return the list (a java.util.ArrayList<Board> is an Iterable<Board>)
-        int[][] copy = new int[n][n];
-        for (int a = 0; a < n; a++){
-            for (int b = 0; b < n; b++){
-                copy[a][b] = tiles[a][b];
-            }
-        }
-        for (int k = blankx-1; k < blankx+2; k+=2){
-            for (int l = blanky-1; k < blanky+2; l+=2){
-                if (k < 0 || k == n || l < 0 || l == n)
-                    break;
-
+        ArrayList<Board> neighbors = new ArrayList<>();
+        for (int i =0; i < 4; i++) {
+            Board copy = new Board(this.tiles);
+            if (i == 0){
+                if (blankx >= n-1) break;
+                copy.tiles[blankx+1][blanky] = 7;
             }
         }
 
